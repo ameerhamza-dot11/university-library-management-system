@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LMS Prototype</title>
+<style>
+:root{--ink:#16231f;--teal:#0f4c45;--paper:#f7f9f8;--line:#cfdad6;--stamp:#c9871a;--ok:#1f7a4d;--bad:#b3362b}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+h1,h2,h3{font-family:Georgia,serif;margin:0 0 .5rem}
+header{background:var(--teal);color:#fff;padding:.8rem 1.2rem;display:flex;justify-content:space-between;align-items:center}
+header b{font-family:Georgia,serif;font-size:1.2rem}
+nav button{background:none;border:0;color:#fff;margin-left:1rem;cursor:pointer;font:inherit;text-decoration:underline}
+main{max-width:760px;margin:0 auto;padding:1.5rem 1rem}
+.screen{display:none}.screen.on{display:block}
+input,select{width:100%;padding:.6rem;border:1px solid var(--line);border-radius:4px;font:inherit;margin:.25rem 0 .8rem;background:#fff}
+button.p{background:var(--teal);color:#fff;border:0;padding:.65rem 1.1rem;border-radius:4px;font:inherit;cursor:pointer}
+button.s{background:#fff;color:var(--teal);border:1px solid var(--teal);padding:.5rem .9rem;border-radius:4px;font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--stamp)}
+table{width:100%;border-collapse:collapse;background:#fff}
+td,th{padding:.6rem;border-bottom:1px solid var(--line);text-align:left}
+.row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.9rem;background:#fff;border:1px solid var(--line);margin-bottom:.5rem}
+.badge{padding:.1rem .5rem;border-radius:3px;font-size:.85rem;color:#fff}
+.in{background:var(--ok)}.out{background:var(--bad)}
+.due{border-left:5px solid var(--stamp)}
+.msg{padding:.7rem;background:#e4f3ec;border-left:5px solid var(--ok);margin:.8rem 0;display:none}
+.msg.on{display:block}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+@media(max-width:600px){.cols{grid-template-columns:1fr}}
+.note{font-size:.85rem;color:#555}
+</style></head><body>
+<header><b>University Library</b>
+<nav id="nav" hidden><button onclick="go('student')">My account</button><button onclick="go('search')">Search</button><button onclick="go('login')">Log out</button></nav></header>
+<main>
+
+<section class="screen on" id="login">
+<h1>Sign in</h1><p>Use your university ID.</p>
+<label>University ID<input id="uid" value="STU-2026-014"></label>
+<label>Password<input type="password" value="password"></label>
+<label>Sign in as<select id="role"><option value="student">Student</option><option value="librarian">Librarian</option></select></label>
+<button class="p" onclick="login()">Sign in</button>
+<p class="note">Prototype: any values work. Pick Student or Librarian to try each workflow.</p>
+</section>
+
+<section class="screen" id="student">
+<h1>Hello, Ameer</h1>
+<p><button class="p" onclick="go('search')">Search books</button></p>
+<h2>Current loans</h2>
+<div class="row due"><div><b>Software Engineering</b><br>Sommerville · Due 14 Nov (2 days)</div><button class="s">Renew</button></div>
+<div class="row"><div><b>Database Systems</b><br>Connolly · Due 28 Nov</div><button class="s">Renew</button></div>
+<h2>Reservations</h2>
+<div class="row"><div id="resList"><span class="note">No reservations yet.</span></div></div>
+<h2>Fines</h2><p>Rs 0 outstanding</p>
+</section>
+
+<section class="screen" id="search">
+<h1>Find a book</h1>
+<input id="q" placeholder="Title, author or ISBN" oninput="render()">
+<div id="results"></div>
+</section>
+
+<section class="screen" id="details">
+<button class="s" onclick="go('search')">Back to results</button>
+<h1 id="dTitle"></h1><p id="dMeta"></p>
+<p id="dStatus"></p>
+<button class="p" id="dBtn" onclick="reserve()"></button>
+<div class="msg" id="dMsg"></div>
+</section>
+
+<section class="screen" id="librarian">
+<h1>Circulation desk</h1>
+<div class="cols">
+<div><h2>Issue a book</h2>
+<label>Member ID<input id="mid" value="STU-2026-014"></label>
+<label>Copy barcode<input id="bar" value="BC-100245"></label>
+<button class="p" onclick="issue()">Issue book</button></div>
+<div><h2>Return a book</h2>
+<label>Copy barcode<input id="rbar" value="BC-100245"></label>
+<button class="p" onclick="ret()">Return book</button></div>
+</div>
+<div class="msg" id="lMsg"></div>
+<h2>Today's activity</h2>
+<table><thead><tr><th>Time</th><th>Action</th><th>Copy</th></tr></thead><tbody id="log"></tbody></table>
+</section>
+</main>
+<script>
+const books=[
+{t:"Software Engineering",a:"Ian Sommerville",i:"9780133943030",n:0},
+{t:"Database Systems",a:"Thomas Connolly",i:"9780132943260",n:2},
+{t:"Clean Code",a:"Robert C. Martin",i:"9780132350884",n:1},
+{t:"Operating System Concepts",a:"Silberschatz",i:"9781119800361",n:0}];
+let cur=0,reserved=[];
+const $=id=>document.getElementById(id);
+function go(s){document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));$(s).classList.add('on');$('nav').hidden=(s==='login');if(s==='search')render();window.scrollTo(0,0)}
+function login(){go($('role').value)}
+function render(){const q=$('q').value.toLowerCase();const r=books.map((b,k)=>[b,k]).filter(([b])=>(b.t+b.a+b.i).toLowerCase().includes(q));
+$('results').innerHTML=r.length?r.map(([b,k])=>`<div class="row"><div><b>${b.t}</b><br>${b.a}</div><div><span class="badge ${b.n?'in':'out'}">${b.n?b.n+' available':'All copies out'}</span> <button class="s" onclick="show(${k})">View</button></div></div>`).join(''):'<p>No books match. Try a different title, author or ISBN.</p>'}
+function show(k){cur=k;const b=books[k];$('dTitle').textContent=b.t;$('dMeta').textContent=b.a+' · ISBN '+b.i;
+$('dStatus').innerHTML=b.n?`<span class="badge in">${b.n} available</span> Collect from the shelf.`:'<span class="badge out">All copies out</span> Reserve to join the queue.';
+$('dBtn').textContent=b.n?'Borrow at the desk':'Reserve this book';$('dBtn').disabled=!!b.n;$('dMsg').className='msg';go('details')}
+function reserve(){const b=books[cur];if(!reserved.includes(b.t))reserved.push(b.t);
+$('dMsg').textContent='Reserved. You are number 1 in the queue. We will email you when it is ready.';$('dMsg').className='msg on';
+$('resList').innerHTML=reserved.map(t=>`<b>${t}</b> · queue position 1`).join('<br>')}
+function log(a,c){const t=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});$('log').insertAdjacentHTML('afterbegin',`<tr><td>${t}</td><td>${a}</td><td>${c}</td></tr>`)}
+function issue(){const c=$('bar').value||'?';$('lMsg').textContent='Issued '+c+' to '+$('mid').value+'. Due in 14 days.';$('lMsg').className='msg on';log('Issued',c)}
+function ret(){const c=$('rbar').value||'?';$('lMsg').textContent='Returned '+c+'. Copy is available again. No fine.';$('lMsg').className='msg on';log('Returned',c)}
+</script></body></html>

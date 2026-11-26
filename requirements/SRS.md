@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Software Requirements Specification (SRS)
 
 ## University Library Management System (LMS)
@@ -256,3 +257,102 @@ This Software Requirements Specification describes the main requirements of the 
 It identifies the system's purpose, scope, stakeholders, functional requirements, non-functional requirements, interfaces, assumptions, and constraints.
 
 This document will serve as a foundation for UML modeling and UI/UX prototyping. It will also help ensure that the proposed system meets the needs of students, librarians, faculty members, and university administration.
+=======
+# Software Requirements Specification
+## University Library Management System (LMS)
+
+*Structured following IEEE/ISO-style SRS principles as guidance only; formal compliance with the standard has not been checked.*
+
+### Revision History
+| Version | Date | Author | Description |
+|---|---|---|---|
+| 0.1 | 2026-11-24 | Team | First draft |
+| 0.2 | 2026-12-01 | Team | Added AI review changes |
+| 1.0 | 2026-12-04 | Team | Baseline |
+
+### Table of Contents
+1. Introduction · 2. Overall Description · 3. Functional Requirements · 4. Non-Functional Requirements · 5. External Interfaces · 6. Constraints, Assumptions, Dependencies · 7. Acceptance Criteria and Priorities · 8. Traceability Matrix
+
+---
+## 1. Introduction
+**1.1 Purpose.** Specifies requirements for a system managing books, members, borrowing, returns, reservations and overdue notifications at a university library.
+**1.2 Scope.** Web-based LMS for students, faculty, librarians and administrators. Payment, e-books and inter-library loans are excluded.
+**1.3 Definitions.**
+| Term | Meaning |
+|---|---|
+| Book | A title in the catalogue (ISBN, author) |
+| Copy | A physical item of a book with a unique barcode |
+| Loan | A borrowing record for one copy |
+| Reservation | A request for a book with no available copy |
+| LMS | Library Management System |
+
+## 2. Overall Description
+**2.1 Product perspective.** Stand-alone web system integrated with the university email service and student records.
+**2.2 Stakeholder characteristics.**
+| User | Characteristics |
+|---|---|
+| Student | Frequent, non-technical, mostly on mobile or browser |
+| Faculty | Occasional, needs longer loans |
+| Librarian | Daily expert user, needs speed |
+| Administrator | Configures rules, views reports |
+
+## 3. Functional Requirements
+| ID | Requirement | Priority |
+|---|---|---|
+| FR-01 | The system shall authenticate users with university ID and password. | High |
+| FR-02 | The system shall let users search books by title, author, ISBN or subject. | High |
+| FR-03 | The system shall show availability of each book (number of available copies). | High |
+| FR-04 | The system shall let librarians add, edit and remove books and copies. | High |
+| FR-05 | The system shall let librarians issue a copy to a member, rejecting the issue if the member has 5 active loans, unpaid fines or an expired membership. | High |
+| FR-06 | The system shall set the due date automatically (14 days for students, 30 days for faculty). | High |
+| FR-07 | The system shall let librarians record returns and update copy status. | High |
+| FR-08 | The system shall calculate fines for late returns at the rate set by the administrator. | Medium |
+| FR-09 | The system shall let members reserve a book with no available copy and hold a returned copy for 3 days. | Medium |
+| FR-10 | The system shall send reminder 2 days before the due date and daily overdue notices. | Medium |
+| FR-11 | The system shall let members view current loans, reservations and fines. | High |
+| FR-12 | The system shall log all catalogue and loan changes with user and time. | Medium |
+| FR-13 | The system shall let librarians register and deactivate members. | High |
+| FR-14 | The system shall let administrators generate and export borrowing and overdue reports. | Medium |
+| FR-15 | The system shall let a member renew a loan once if no reservation exists. | Low |
+
+## 4. Non-Functional Requirements
+| ID | Requirement | Priority |
+|---|---|---|
+| NFR-01 | Search results shall appear within 3 seconds for up to 100,000 books. | High |
+| NFR-02 | Passwords shall be stored hashed and all traffic shall use HTTPS. | High |
+| NFR-03 | The system shall be available 99% of library opening hours. | Medium |
+| NFR-04 | A first-time student shall complete a search and reservation within 2 minutes. | Medium |
+| NFR-05 | The system shall support 200 concurrent users. | Medium |
+| NFR-06 | The interface shall work on current Chrome, Firefox, Edge and mobile browsers. | Medium |
+
+## 5. External Interface Requirements
+- **User interface:** web UI, responsive, English; screens in `ui-prototype/`.
+- **Hardware:** barcode scanner (keyboard-emulation) for copies and member cards.
+- **Software:** university SMTP email service; student/staff records for membership validation.
+- **Communication:** HTTPS.
+
+## 6. Constraints, Assumptions, Dependencies
+- **Constraints:** academic deadlines; free tools; design-only deliverable.
+- **Assumptions:** valid university IDs; barcoded copies; fixed loan rules.
+- **Dependencies:** university email service; student records system.
+
+## 7. Acceptance Criteria and Priorities
+Acceptance criteria are defined per user story in `stakeholders-requirements.md` (US-01 to US-09). Priorities (High/Medium/Low) are shown in the requirement tables. A requirement is accepted when all linked criteria pass.
+
+## 8. Traceability Matrix
+| Requirement | User story | Acceptance criteria | Diagram |
+|---|---|---|---|
+| FR-01 | all | – | Use case |
+| FR-02, FR-03 | US-01 | US-01 AC1–AC3 | Use case |
+| FR-04, FR-12 | US-06 | US-06 AC1–AC3 | Class |
+| FR-05, FR-06 | US-04 | US-04 AC1–AC3 | Sequence |
+| FR-07, FR-08 | US-05 | US-05 AC1–AC3 | Activity |
+| FR-09 | US-02 | US-02 AC1–AC3 | Class, use case |
+| FR-10 | US-08 | US-08 AC1–AC2 | Activity |
+| FR-11 | US-03 | US-03 AC1–AC2 | Use case |
+| FR-13 | US-04 | US-04 AC2 | Class |
+| FR-14 | US-07 | US-07 AC1–AC3 | Use case |
+| FR-15 | US-09 | US-09 AC1–AC2 | Use case |
+| NFR-01 | US-01 | US-01 AC1 | – |
+| NFR-04 | US-02 | – (usability test) | UI prototype |
+>>>>>>> a58fdad (My first commit)

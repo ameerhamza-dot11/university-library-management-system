@@ -1,5 +1,6 @@
 # University Library Management System (LMS)
 
+<<<<<<< HEAD
 ## 1. Project Introduction
 
 The University Library Management System is a software engineering project designed to improve the management of university library activities. The proposed system will help manage books, student memberships, borrowing, returning, reservations, and overdue notifications.
@@ -82,3 +83,37 @@ Currently in the project planning and requirements analysis phase.
 **Project:** University Library Management System
 
 **Prepared by:** Ameer Hamza
+=======
+A software-engineering course project: analysis, requirements, UML modelling and a clickable UI prototype for a university library system. The complete system is **not** implemented.
+
+## Objectives
+1. Digitise books, members, borrowing, returns, reservations and overdue notifications.
+2. Specify clear, testable requirements (SRS).
+3. Model the system with UML (use-case, class, sequence, activity).
+4. Prototype the main workflows and test usability.
+5. Manage all work with Git/GitHub.
+
+## Team
+| Member | Role |
+|---|---|
+| Member 1 (replace with name) | Project Manager / Repo owner |
+| Member 2 (replace with name) | Requirements Analyst |
+| Member 3 (replace with name) | UML Modeller / UI Designer |
+
+## Repository structure
+- `requirements/` – stakeholder analysis, user stories, SRS
+- `diagrams/` – UML diagrams (Mermaid source + explanations)
+- `ui-prototype/` – clickable HTML prototype (+ Figma link in reports)
+- `reports/` – scope, schedule (Gantt), WBS, RACI, risks, usability report
+
+## Key documents
+- [Project plan & scope](reports/01-project-plan.md)
+- [Schedule / Gantt](reports/02-schedule-gantt.md)
+- [WBS, RACI, effort](reports/03-wbs-raci-effort.md)
+- [Risk register](reports/04-risk-register.md)
+- [Git & Issues guide](reports/05-git-and-issues.md)
+- [Stakeholders & requirements](requirements/stakeholders-requirements.md)
+- [SRS](requirements/SRS.md)
+- [UML diagrams](diagrams/uml-diagrams.md)
+- [Usability report](reports/06-usability-report.md)
+>>>>>>> a58fdad (My first commit)
